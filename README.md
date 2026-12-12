@@ -1,4 +1,4 @@
-Tittle
+Title
 # Online Job Recruitment System
 
 ## Student Information
