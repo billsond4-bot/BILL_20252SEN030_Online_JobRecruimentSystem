@@ -3,13 +3,21 @@
 ## Student Information
 
 Student Name: BILL FRAZER ELIA
+
 Student ID: 20252SEN030
+
 Group: C
-Course: INSY 8311 – Database Development with PL/SQL 
+
+Course: INSY 8311 – Database Development with PL/SQL
+
 Academic Year: 2026–2027
-Database: Oracle Database 26ai Free 
-PDB Name: C_20252SEN030_BILL_JOB_DB 
-Database Administrator: BILL_ADMIN 
+
+Database: Oracle Database 26ai Free
+
+PDB Name: C_20252SEN030_BILL_JOB_DB
+
+Database Administrator: BILL_ADMIN
+
 Project Repository: BILL_20252SEN030_Online_JobRecruimentSystem.
 
 ## Project Overview
