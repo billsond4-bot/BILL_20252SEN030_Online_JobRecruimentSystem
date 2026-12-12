@@ -1,46 +1,49 @@
 # Online Job Recruitment System
 
-## Student 
+## Student Information
 
-**Name:** Bill Frazer Elia  
-**Student ID:** 202052SEN030  
-**Course:** INSY 8311 – Database Development with PL/SQL  
-**Academic Year:** 2026–2027 Semester I  
-**Instructor:** Eric Maniraguha
+Student Name: BILL FRAZER ELIA
+Student ID: 20252SEN030
+Group: C
+Course: INSY 8311 – Database Development with PL/SQL 
+Academic Year: 2026–2027
+Database: Oracle Database 26ai Free 
+PDB Name: C_20252SEN030_BILL_JOB_DB 
+Database Administrator: BILL_ADMIN 
+Project Repository: BILL_20252SEN030_Online_JobRecruimentSystem.
 
+## Project Overview
+
+The Online Job Recruitment System is a database-driven application designed to simplify and improve the recruitment process. The system enables employers to publish job vacancies, applicants to submit applications, and administrators to manage recruitment records efficiently.
+
+## Project Overview
+
+The Online Job Recruitment System is a database-driven application designed to simplify and improve the recruitment process. The system enables employers to publish job vacancies, applicants to submit applications, and administrators to manage recruitment records efficiently.
+
+The project demonstrates the use of Oracle Database 26ai together with PL/SQL programming techniques such as procedures, functions, packages, triggers, cursors, auditing, and database security. The system also integrates an external innovation tool that interacts directly with the Oracle database to provide users with a modern and interactive experience.
+
+
+
+## Problem Statement
+
+Many organizations still manage recruitment manually using paper documents, spreadsheets, or email. These methods often lead to lost applications, duplicate records, delayed communication, and difficulty tracking applicants throughout the recruitment process.
+
+There is a need for a secure and centralized recruitment system that automates job posting, application management, applicant tracking, and reporting while enforcing business rules and maintaining data integrity.
+
+## Main Objective
+
+To develop a secure Oracle Database-based Online Job Recruitment System that automates recruitment processes using PL/SQL while ensuring data integrity, security, and efficient management of recruitment information.
 ---
+## Specific Objectives
 
-# Project Title
-
-**Online Job Recruitment System**
-
----
-
-# Problem Statement
-
-Many organizations still manage recruitment manually through emails, paper documents, and spreadsheets. These methods make it difficult to organize applicant information, monitor job applications, schedule interviews, and generate recruitment reports.
-
-The Online Job Recruitment System addresses these challenges by providing a centralized database that stores recruitment information securely and automates major recruitment processes.
-
----
-
-# Main Objective
-
-To develop a secure and efficient Oracle database system that manages online recruitment activities using PL/SQL.
-
----
-
-# Specific Objectives
-
-- Manage employer information.
-- Manage applicant information.
-- Store job vacancies.
-- Record job applications.
-- Schedule interviews.
-- Track application status.
-- Generate recruitment reports.
-
----
+- Design a normalized recruitment database.
+- Store employer, applicant, job, and application information.
+- Implement business logic using PL/SQL procedures and functions.
+- Enforce business rules using database triggers.
+- Record database activities using an audit log.
+- Secure the database using Oracle privileges and roles.
+- Provide an interactive interface connected to the Oracle database.
+- Generate useful reports for recruitment management.
 
 # Data Source
 
