@@ -1,0 +1,151 @@
+/*
+===========================================================
+Name           : Bill Frazer Elia
+Student ID     : 20252SEN030
+Group          : C
+Project        : Phase VI - Holidays and Auditing
+File           : 05_update_trigger.sql
+
+
+
+BEGIN
+    EXECUTE IMMEDIATE 'DROP TRIGGER TRG_BLOCK_UPDATE';
+
+EXCEPTION
+    WHEN OTHERS THEN
+        IF SQLCODE <> -4080 THEN
+            RAISE;
+        END IF;
+END;
+/
+
+-- =====================================================
+-- Create UPDATE Trigger
+-- Replace EMPLOYEES with your protected table name
+-- =====================================================
+
+CREATE OR REPLACE TRIGGER TRG_BLOCK_UPDATE
+BEFORE UPDATE
+ON EMPLOYEES
+FOR EACH ROW
+
+DECLARE
+
+
+    ----------------------------------------------------
+    -- Autonomous audit procedure
+    -- Saves denied attempts permanently
+    ----------------------------------------------------
+
+    PROCEDURE WRITE_AUDIT
+    (
+        P_RESULT  VARCHAR2,
+        P_MESSAGE VARCHAR2
+    )
+    IS
+        PRAGMA AUTONOMOUS_TRANSACTION;
+
+    BEGIN
+
+        INSERT INTO AUDIT_LOG
+        (
+            USER_NAME,
+            ACTION_DATE,
+            ACTION_TIME,
+            TABLE_NAME,
+            OPERATION,
+            RESULT,
+            MESSAGE
+        )
+
+        VALUES
+        (
+            USER,
+            TRUNC(SYSDATE),
+            SYSTIMESTAMP,
+            'EMPLOYEES',
+            'UPDATE',
+            P_RESULT,
+            P_MESSAGE
+        );
+
+
+        COMMIT;
+
+
+    END WRITE_AUDIT;
+
+
+
+BEGIN
+
+
+    ----------------------------------------------------
+    -- Check if current day is restricted
+    ----------------------------------------------------
+
+    IF IS_RESTRICTED_DAY THEN
+
+
+        WRITE_AUDIT
+        (
+            'DENIED',
+            'UPDATE blocked. Operation attempted on weekday or holiday.'
+        );
+
+
+        RAISE_APPLICATION_ERROR
+        (
+            -20002,
+            'UPDATE is not allowed on weekdays or public holidays.'
+        );
+
+
+    ELSE
+
+
+        WRITE_AUDIT
+        (
+            'ALLOWED',
+            'UPDATE completed successfully.'
+        );
+
+
+    END IF;
+
+
+
+EXCEPTION
+
+    WHEN OTHERS THEN
+        RAISE;
+
+
+END;
+/
+
+SHOW ERRORS;
+
+
+-- =====================================================
+-- Verify Trigger
+-- =====================================================
+
+SELECT
+    TRIGGER_NAME,
+    TRIGGER_TYPE,
+    STATUS
+
+FROM USER_TRIGGERS
+
+WHERE TRIGGER_NAME='TRG_BLOCK_UPDATE';
+
+
+
+-- =====================================================
+-- Show Current PDB
+-- =====================================================
+
+SELECT SYS_CONTEXT('USERENV','CON_NAME') AS PDB_NAME
+FROM DUAL;
+/
