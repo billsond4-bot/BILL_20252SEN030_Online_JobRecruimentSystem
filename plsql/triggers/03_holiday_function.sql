@@ -24,9 +24,6 @@ EXCEPTION
 END;
 /
 
--- =====================================================
--- Create Function
--- =====================================================
 
 CREATE OR REPLACE FUNCTION IS_RESTRICTED_DAY
 RETURN BOOLEAN
@@ -42,10 +39,7 @@ IS
 
 BEGIN
 
-    ----------------------------------------------------
-    -- Check if today is Monday-Friday
-    ----------------------------------------------------
-
+    
     v_day_name :=
         TRIM(
             TO_CHAR(
@@ -67,11 +61,7 @@ BEGIN
         RETURN TRUE;
     END IF;
 
-    ----------------------------------------------------
-    -- Check if today's date matches a holiday stored
-    -- for the upcoming month
-    ----------------------------------------------------
-
+    
     SELECT COUNT(*)
     INTO v_count
     FROM HOLIDAYS
@@ -84,9 +74,7 @@ BEGIN
         RETURN TRUE;
     END IF;
 
-    ----------------------------------------------------
-    -- Otherwise today is allowed
-    ----------------------------------------------------
+    
 
     RETURN FALSE;
 
@@ -100,9 +88,6 @@ END;
 
 SHOW ERRORS;
 
--- =====================================================
--- Test Function
--- =====================================================
 
 SET SERVEROUTPUT ON;
 
@@ -118,9 +103,6 @@ BEGIN
 END;
 /
 
--- =====================================================
--- Show Upcoming Month Holidays
--- =====================================================
 
 PROMPT
 PROMPT Holidays in Upcoming Month
@@ -138,9 +120,6 @@ WHERE HOLIDAY_DATE BETWEEN
   AND LAST_DAY(ADD_MONTHS(SYSDATE,1))
 ORDER BY HOLIDAY_DATE;
 
--- =====================================================
--- Show Current PDB
--- =====================================================
 
 PROMPT
 PROMPT Current PDB
