@@ -21,9 +21,7 @@ Database Administrator: BILL_ADMIN
 
 Project Repository: BILL_20252SEN030_Online_JobRecruimentSystem.
 
-## Project Overview
 
-The Online Job Recruitment System is a database-driven application designed to simplify and improve the recruitment process. The system enables employers to publish job vacancies, applicants to submit applications, and administrators to manage recruitment records efficiently.
 
 ## Project Overview
 
