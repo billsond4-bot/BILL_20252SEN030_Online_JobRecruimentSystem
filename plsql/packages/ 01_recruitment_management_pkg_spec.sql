@@ -4,50 +4,33 @@ Name        : Bill Frazer Elia
 Student ID  : 20252SEN030
 Group       : C
 Project     : Online Job Recruitment System
-File        : 01_recruitment_pkg.sql
-Description : Recruitment system package.
+
+File        : 01_recruitment_management_pkg_spec.sql
+
+Description :
+Package specification for managing recruitment operations.
+Contains public procedures and functions accessible by users.
+
 ============================================================
 */
 
-
-------------------------------------------------------------
--- PACKAGE SPECIFICATION
-------------------------------------------------------------
-
-CREATE OR REPLACE PACKAGE pkg_recruitment
+CREATE OR REPLACE PACKAGE pkg_recruitment_management
 IS
 
-    -- Register candidate
-    PROCEDURE register_candidate (
-        p_candidate_id IN CANDIDATE.CANDIDATE_ID%TYPE,
-        p_full_name    IN CANDIDATE.FULL_NAME%TYPE,
-        p_email        IN CANDIDATE.EMAIL%TYPE
-    );
+    PROCEDURE register_candidate;
+
+    PROCEDURE create_job_opening;
+
+    PROCEDURE apply_for_job;
+
+    PROCEDURE update_application_status;
 
 
-    -- Create job opening
-    PROCEDURE create_job (
-        p_job_id        IN JOB_OPENING.JOB_OPENING_ID%TYPE,
-        p_title         IN JOB_OPENING.TITLE%TYPE,
-        p_department_id IN JOB_OPENING.DEPARTMENT_ID%TYPE,
-        p_status        IN JOB_OPENING.STATUS%TYPE
-    );
-
-
-    -- Apply for job
-    PROCEDURE apply_job (
-        p_application_id IN APPLICATION.APPLICATION_ID%TYPE,
-        p_candidate_id   IN APPLICATION.CANDIDATE_ID%TYPE,
-        p_job_id         IN APPLICATION.JOB_OPENING_ID%TYPE
-    );
-
-
-    -- Count applications
-    FUNCTION count_applications (
-        p_job_id IN APPLICATION.JOB_OPENING_ID%TYPE
-    )
+    FUNCTION count_job_applications
     RETURN NUMBER;
 
+    FUNCTION check_job_status
+    RETURN VARCHAR2;
 
-END pkg_recruitment;
+END pkg_recruitment_management;
 /
