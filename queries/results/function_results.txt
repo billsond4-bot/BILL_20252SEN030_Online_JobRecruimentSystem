@@ -1,0 +1,63 @@
+/*
+============================================================
+Name        : Bill Frazer Elia
+Student ID  : 20252SEN030
+Group       : C
+Project     : Online Job Recruitment System
+
+File        : 01_test_procedures.sql
+
+Description :
+Testing all recruitment procedures.
+============================================================
+*/
+
+
+SET SERVEROUTPUT ON;
+
+
+BEGIN
+
+
+DBMS_OUTPUT.PUT_LINE(
+'Total applications for job: '
+||
+func_count_job_applications(101)
+);
+
+
+
+DBMS_OUTPUT.PUT_LINE(
+'Candidate name: '
+||
+func_get_candidate_name(501)
+);
+
+
+
+DBMS_OUTPUT.PUT_LINE(
+'Job status: '
+||
+func_check_job_status(101)
+);
+
+
+
+DBMS_OUTPUT.PUT_LINE(
+'Candidate applications: '
+||
+func_count_candidate_applications(501)
+);
+
+
+
+DBMS_OUTPUT.PUT_LINE(
+'Department: '
+||
+func_get_department_name(1)
+);
+
+
+
+END;
+/
