@@ -1,0 +1,125 @@
+/*
+===========================================================
+Name           : Bill Frazer Elia
+Student ID     : 20252SEN030
+Group          : C
+Project        : Phase VI - Holidays and Auditing
+File           : 04_insert_trigger.sql
+
+
+BEGIN
+    EXECUTE IMMEDIATE 'DROP TRIGGER TRG_BLOCK_INSERT';
+EXCEPTION
+    WHEN OTHERS THEN
+        IF SQLCODE <> -4080 THEN
+            RAISE;
+        END IF;
+END;
+/
+
+-- =====================================================
+-- Create Trigger
+-- Replace EMPLOYEES with your actual table name
+-- =====================================================
+
+CREATE OR REPLACE TRIGGER TRG_BLOCK_INSERT
+BEFORE INSERT
+ON EMPLOYEES
+FOR EACH ROW
+
+DECLARE
+
+    ----------------------------------------------------------------
+    -- Autonomous procedure so audit is saved even after RAISE_ERROR
+    ----------------------------------------------------------------
+    PROCEDURE WRITE_AUDIT
+    (
+        P_RESULT  VARCHAR2,
+        P_MESSAGE VARCHAR2
+    )
+    IS
+        PRAGMA AUTONOMOUS_TRANSACTION;
+    BEGIN
+
+        INSERT INTO AUDIT_LOG
+        (
+            USER_NAME,
+            ACTION_DATE,
+            ACTION_TIME,
+            TABLE_NAME,
+            OPERATION,
+            RESULT,
+            MESSAGE
+        )
+        VALUES
+        (
+            USER,
+            TRUNC(SYSDATE),
+            SYSTIMESTAMP,
+            'EMPLOYEES',
+            'INSERT',
+            P_RESULT,
+            P_MESSAGE
+        );
+
+        COMMIT;
+
+    END WRITE_AUDIT;
+
+BEGIN
+
+    -------------------------------------------------------
+    -- Check restriction
+    -------------------------------------------------------
+
+    IF IS_RESTRICTED_DAY THEN
+
+        WRITE_AUDIT
+        (
+            'DENIED',
+            'INSERT blocked. Weekday or holiday restriction.'
+        );
+
+        RAISE_APPLICATION_ERROR
+        (
+            -20001,
+            'INSERT is not allowed on weekdays or public holidays.'
+        );
+
+    ELSE
+
+        WRITE_AUDIT
+        (
+            'ALLOWED',
+            'INSERT completed successfully.'
+        );
+
+    END IF;
+
+EXCEPTION
+
+    WHEN OTHERS THEN
+        RAISE;
+
+END;
+/
+
+SHOW ERRORS;
+
+-- =====================================================
+-- Verify Trigger
+-- =====================================================
+
+SELECT
+    TRIGGER_NAME,
+    STATUS
+FROM USER_TRIGGERS
+WHERE TRIGGER_NAME='TRG_BLOCK_INSERT';
+
+-- =====================================================
+-- Show Current PDB
+-- =====================================================
+
+SELECT SYS_CONTEXT('USERENV','CON_NAME') AS PDB_NAME
+FROM DUAL;
+/
