@@ -120,8 +120,9 @@ The system will handle:
 
 # Innovation
 
-The project will include an Oracle APEX web application that connects directly to the Oracle database. Employers will be able to post jobs, applicants will submit applications online, and administrators will manage recruitment activities through a user-friendly interface. The application will execute PL/SQL procedures and display real-time information from the database.
+The innovation focuses on developing a Smart Online Job Recruitment and Candidate Management System using Oracle APEX to improve and simplify the traditional recruitment process through a centralized digital platform.
 
+The system provides a structured environment where employers can create and manage job opportunities, review candidate applications, and monitor recruitment activities, while candidates can search for available positions, submit applications, and manage their recruitment information.
 
 #  12: References
 
