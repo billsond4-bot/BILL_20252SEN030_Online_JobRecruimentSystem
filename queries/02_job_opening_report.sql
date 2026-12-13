@@ -1,0 +1,36 @@
+/*
+File : 02_job_opening_report.sql
+*/
+
+
+SELECT
+
+    j.JOB_OPENING_ID,
+
+    j.TITLE,
+
+    j.STATUS,
+
+    COUNT(a.APPLICATION_ID)
+    AS TOTAL_APPLICATIONS
+
+
+FROM JOB_OPENING j
+
+
+LEFT JOIN APPLICATION a
+
+ON j.JOB_OPENING_ID =
+   a.JOB_OPENING_ID
+
+
+GROUP BY
+
+    j.JOB_OPENING_ID,
+
+    j.TITLE,
+
+    j.STATUS
+
+
+ORDER BY TOTAL_APPLICATIONS DESC;
