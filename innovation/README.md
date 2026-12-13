@@ -42,66 +42,199 @@ according to their recruitment activity.
 ---
 
 
-## Innovation: Automated Application Processing Using PL/SQL Package
+# Innovation Testing Report
 
-The Online Job Recruitment System introduces an automated application processing feature using an Oracle PL/SQL package called `RECRUITMENT_PKG`.
+## PL/SQL Package Automation
 
-The package contains a procedure named `PROCESS_APPLICATION` which simplifies the process of submitting job applications. Instead of manually inserting application records into the database, the system automatically creates a new application record by receiving the candidate ID and job opening ID as input parameters.
+### Overview
 
-### How the Innovation Works
-
-When a candidate applies for a job, the procedure performs the following tasks:
-
-1. Receives the candidate ID and job opening ID as input parameters.
-2. Generates a unique application ID using an Oracle sequence.
-3. Inserts the application details into the APPLICATION table.
-4. Automatically records the application date using the system date.
-5. Assigns the initial application status.
-6. Handles database errors using exception handling.
-
-### Database Validation and Error Prevention
-
-The innovation also improves data quality by using database constraints. For example, the system prevents a candidate from applying for the same job opening more than once through the `UQ_APPLICATION_CANDIDATE_JOB` unique constraint.
-
-If a duplicate application is detected, the PL/SQL exception handling captures the error and prevents invalid data from being stored.
-
-### Evidence of Implementation
-
-The innovation was tested successfully through Oracle SQL Developer/SQL*Plus:
-
-- The `RECRUITMENT_PKG` package was created and validated.
-- The `PROCESS_APPLICATION` procedure successfully inserted new application records.
-- The system prevented duplicate applications automatically.
-- Exception handling displayed meaningful error messages when invalid operations occurred.
-
-### Benefits of the Innovation
-
-This innovation provides:
-
-- Faster and automated recruitment operations.
-- Reduced manual database entry errors.
-- Improved data integrity through validation rules.
-- Better maintainability by grouping recruitment logic inside a PL/SQL package.
-- A foundation for extending the system with additional recruitment workflows.
-
-### Screenshots
-
-The following screenshots provide evidence of the implemented innovation:
-
-1. Package creation and validation.
-2. Successful execution of `PROCESS_APPLICATION`.
-3. Newly inserted application record.
-4. Duplicate application prevention through database constraints.
-
-- RANK()
-- DENSE_RANK()
-- Aggregate functions
-
-These functions analyze recruitment data and generate candidate
-ranking results.
+The Online Job Recruitment System implements a PL/SQL package named `RECRUITMENT_PKG` to automate the application submission process. The package centralizes recruitment-related business logic within the Oracle database, improving code organization, maintainability, and data integrity.
 
 ---
 
-## Source Files
+## Innovation Objectives
 
-The implementation is available in:
+The package was developed to:
+
+- Automate candidate application processing.
+- Reduce repetitive SQL operations.
+- Enforce business rules at the database level.
+- Maintain data consistency during recruitment operations.
+- Prevent duplicate job applications.
+
+---
+
+# Test Results
+
+## Test 1: PL/SQL Package Automation
+
+### Objective
+Verify that the package and package body were successfully created and compiled.
+
+### Test Performed
+
+```sql
+SELECT OBJECT_NAME, OBJECT_TYPE, STATUS
+FROM USER_OBJECTS
+WHERE OBJECT_NAME = 'RECRUITMENT_PKG';
+```
+
+### Expected Result
+
+- Package exists.
+- Package body exists.
+- Both objects have a status of **VALID**.
+
+### Actual Result
+
+The package and package body compiled successfully without errors and were available for execution.
+
+**Status:** ✅ Passed
+
+---
+
+## Test 2: Data Insertion Procedure
+
+### Objective
+
+Verify that the `PROCESS_APPLICATION` procedure inserts a new application into the `APPLICATION` table.
+
+### Test Performed
+
+```sql
+BEGIN
+    recruitment_pkg.process_application(
+        candidate_id,
+        job_opening_id
+    );
+END;
+/
+```
+
+A candidate-job combination that did not previously exist was selected.
+
+### Expected Result
+
+- A new application record is inserted.
+- The application date is recorded automatically.
+- The application status is initialized as **Applied**.
+
+### Verification
+
+```sql
+SELECT APPLICATION_ID,
+       CANDIDATE_ID,
+       JOB_OPENING_ID,
+       APPLIED_AT,
+       STATUS
+FROM APPLICATION
+WHERE CANDIDATE_ID = ...
+AND JOB_OPENING_ID = ...;
+```
+
+### Actual Result
+
+The application was inserted successfully and stored with the correct candidate ID, job opening ID, application date, and status.
+
+**Status:** ✅ Passed
+
+---
+
+## Test 3: Candidate-Job Validation
+
+### Objective
+
+Ensure that duplicate applications for the same candidate and job opening are prevented.
+
+### Test Performed
+
+The same candidate attempted to apply for the same job opening a second time.
+
+```sql
+BEGIN
+    recruitment_pkg.process_application(
+        candidate_id,
+        job_opening_id
+    );
+END;
+/
+```
+
+### Expected Result
+
+The system rejects the duplicate application.
+
+### Actual Result
+
+Oracle prevented the duplicate record by enforcing the unique constraint on the combination of Candidate ID and Job Opening ID.
+
+Example error:
+
+```
+ORA-00001:
+unique constraint
+(BILL_ADMIN.UQ_APPLICATION_CANDIDATE_JOB)
+violated
+```
+
+This confirms that duplicate applications are not permitted.
+
+**Status:** ✅ Passed
+
+---
+
+## Test 4: Recruitment Workflow Processing
+
+### Objective
+
+Verify that the package correctly executes the recruitment workflow.
+
+### Workflow
+
+1. Candidate submits an application.
+2. Procedure validates the request.
+3. A new application record is created.
+4. Application date is generated automatically.
+5. Initial status is assigned as **Applied**.
+6. Transaction is committed.
+
+### Verification
+
+The inserted record was retrieved from the database to confirm that the workflow completed successfully.
+
+### Actual Result
+
+The recruitment workflow executed correctly, and the application was successfully stored in the database.
+
+**Status:** ✅ Passed
+
+---
+
+# Innovation Achievements
+
+The implemented PL/SQL package provides the following improvements:
+
+- Centralized recruitment business logic.
+- Automated application submission.
+- Automatic transaction management.
+- Database-level validation.
+- Prevention of duplicate applications.
+- Improved data integrity and consistency.
+- Easier maintenance through modular PL/SQL programming.
+
+---
+
+# Conclusion
+
+The `RECRUITMENT_PKG` package successfully demonstrates database automation within the Online Job Recruitment System. Testing confirmed that the package processes applications correctly, inserts valid records, prevents duplicate submissions, and supports a reliable recruitment workflow. The innovation improves efficiency, enforces business rules, and enhances the overall reliability of the recruitment system.
+
+---
+
+## Summary of Test Results
+
+| Test | Description | Result |
+|------|-------------|--------|
+| 1 | PL/SQL Package Automation | ✅ Passed |
+| 2 | Data Insertion Procedure | ✅ Passed |
+| 3 | Candidate-Job Validation | ✅ Passed |
+| 4 | Recruitment Workflow Processing | ✅ Passed |
