@@ -26,3 +26,20 @@ SELECT
     STATUS
 FROM APPLICATION
 WHERE STATUS = 'PENDING';
+
+
+EXCEPTION
+
+WHEN NO_DATA_FOUND THEN
+
+    DBMS_OUTPUT.PUT_LINE(
+    'No pending applications found'
+    );
+
+
+WHEN OTHERS THEN
+
+    DBMS_OUTPUT.PUT_LINE(
+    'Processing failed: ' || SQLERRM
+    );
+
